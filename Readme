@@ -1,0 +1,17 @@
+minikube start --cpus 6 --memory 8192 --container-runtime=containerd
+
+install istio
+istioctl install
+kubectl get ns --show-labels
+kubectl label namespace default istio-injection=enabled
+
+Istio add-ons
+kubectl apply -f istio-1.90/sample/addons
+
+Access 
+kubcetl get svc -n istio-system (all add on run here)
+Port foward cluster Ip  to relevant nodeport
+
+
+kubectl port-forward svc/kiali in istio-system 20001
+displayes on localhost 20001
